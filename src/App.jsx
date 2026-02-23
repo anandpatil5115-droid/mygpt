@@ -1,55 +1,93 @@
-import { motion } from 'framer-motion';
-import { FiArrowRight } from 'react-icons/fi';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function App() {
-    const handleStart = () => {
-        if (window.botpress) {
-            window.botpress.open();
-        }
-    };
+    const [inWorkspace, setInWorkspace] = useState(false);
 
     return (
         <div className="app-container">
             <div className="noise-overlay" />
+            <div className="dot-grid" />
+            <div className="accent-line" />
 
-            <nav className="branding">
-                <span>MYGPT / ADAPTIVE INTEL</span>
-            </nav>
+            <div className="brand-header">
+                MyGPT / Adaptive Intel Workspace
+            </div>
 
-            <main className="hero-section">
+            {/* Hero Landing Experience */}
+            <div className={`hero-wrapper ${inWorkspace ? 'hidden' : ''}`}>
                 <motion.div
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
                 >
-                    <h1>Intelligence,<br />Refined.</h1>
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.8, duration: 1.5 }}
-                    >
-                        A high-fidelity conversational workspace designed for clarity,
-                        depth, and intentional interaction. Elevate your cognitive flow.
-                    </motion.p>
+                    <h1>Cognitive<br />Symmetry.</h1>
+                    <p className="description">
+                        A refined thinking workspace powered by adaptive intelligence.
+                        Designed for those who seek clarity through conversation.
+                    </p>
 
-                    <div className="cta-container">
-                        <motion.button
-                            className="start-btn"
-                            onClick={handleStart}
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.98 }}
+                    <button
+                        className="enter-button"
+                        onClick={() => setInWorkspace(true)}
+                    >
+                        Enter Workspace
+                    </button>
+                </motion.div>
+            </div>
+
+            {/* AI Workspace Panel */}
+            <div className={`workspace-container ${inWorkspace ? 'active' : ''}`}>
+                <AnimatePresence>
+                    {inWorkspace && (
+                        <motion.div
+                            style={{ width: '100%', height: '100%' }}
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 1.2, duration: 1 }}
+                            transition={{ delay: 0.8, duration: 1 }}
                         >
-                            Begin Session <FiArrowRight style={{ marginLeft: '10px' }} />
-                        </motion.button>
-                    </div>
-                </motion.div>
-            </main>
+                            <iframe
+                                src="https://cdn.botpress.cloud/webchat/v3.6/shareable.html?configUrl=https://files.bpcontent.cloud/2026/02/23/08/20260223080808-NKW4NRI4.json"
+                                className="workspace-iframe"
+                                title="Adaptive Intelligence Workspace"
+                            />
+                        </motion.div>
+                    )}
+                </AnimatePresence>
 
-            <footer style={{ padding: '3rem 8vw', fontSize: '0.7rem', color: 'rgba(255,255,255,0.2)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                © 2026 MyGPT — All Rights Reserved.
+                {/* Minimal back action if needed, though product design suggested full immersion */}
+                {inWorkspace && (
+                    <button
+                        onClick={() => setInWorkspace(false)}
+                        style={{
+                            position: 'absolute',
+                            top: '1.5rem',
+                            right: '2rem',
+                            background: 'none',
+                            border: 'none',
+                            color: 'rgba(255,255,255,0.2)',
+                            fontSize: '0.6rem',
+                            textTransform: 'uppercase',
+                            letterSpacing: '0.2em',
+                            cursor: 'pointer',
+                            zIndex: 100
+                        }}
+                    >
+                        ← Close Workspace
+                    </button>
+                )}
+            </div>
+
+            <footer style={{
+                position: 'absolute',
+                bottom: '3rem',
+                left: '5vw',
+                fontSize: '0.6rem',
+                color: 'rgba(255,255,255,0.2)',
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase'
+            }}>
+                © 2026 Adaptive Intelligence Workspace
             </footer>
         </div>
     );
